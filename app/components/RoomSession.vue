@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { toRef } from "vue";
 import { useDiceRoom } from "~/composables/useDiceRoom";
+import DiceTray from "./DiceTray.vue";
+import FlourishDivider from "./FlourishDivider.vue";
 import OrnateCard from "./OrnateCard.vue";
 import PeerRoster from "./PeerRoster.vue";
 
 const props = defineProps<{ code: string; nickname: string }>();
 
-const { peers, joinError } = useDiceRoom(props.code, toRef(props, "nickname"));
+const { peers, joinError, roll } = useDiceRoom(props.code, toRef(props, "nickname"));
 </script>
 
 <template>
@@ -15,6 +17,8 @@ const { peers, joinError } = useDiceRoom(props.code, toRef(props, "nickname"));
 
     <OrnateCard>
       <PeerRoster :peers="peers" :self-nick="nickname" />
+      <FlourishDivider :width="240" class="session-divider" />
+      <DiceTray @roll="roll" />
     </OrnateCard>
   </div>
 </template>
@@ -34,5 +38,9 @@ const { peers, joinError } = useDiceRoom(props.code, toRef(props, "nickname"));
   font-style: italic;
   margin: 0;
   text-align: center;
+}
+
+.session-divider {
+  margin: 22px auto;
 }
 </style>

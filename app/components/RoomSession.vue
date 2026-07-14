@@ -5,10 +5,11 @@ import DiceTray from "./DiceTray.vue";
 import FlourishDivider from "./FlourishDivider.vue";
 import OrnateCard from "./OrnateCard.vue";
 import PeerRoster from "./PeerRoster.vue";
+import RollFeed from "./RollFeed.vue";
 
 const props = defineProps<{ code: string; nickname: string }>();
 
-const { peers, joinError, roll } = useDiceRoom(props.code, toRef(props, "nickname"));
+const { selfId, peers, feed, joinError, roll } = useDiceRoom(props.code, toRef(props, "nickname"));
 </script>
 
 <template>
@@ -19,6 +20,10 @@ const { peers, joinError, roll } = useDiceRoom(props.code, toRef(props, "nicknam
       <PeerRoster :peers="peers" :self-nick="nickname" />
       <FlourishDivider :width="240" class="session-divider" />
       <DiceTray @roll="roll" />
+    </OrnateCard>
+
+    <OrnateCard>
+      <RollFeed :entries="feed" :self-id="selfId" />
     </OrnateCard>
   </div>
 </template>

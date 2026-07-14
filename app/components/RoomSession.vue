@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import { toRef } from "vue";
+import { useDiceRoom } from "~/composables/useDiceRoom";
+import OrnateCard from "./OrnateCard.vue";
+import PeerRoster from "./PeerRoster.vue";
+
+const props = defineProps<{ code: string; nickname: string }>();
+
+const { peers, joinError } = useDiceRoom(props.code, toRef(props, "nickname"));
+</script>
+
+<template>
+  <div class="session">
+    <p v-if="joinError" class="session-error">The aether resists: {{ joinError }}</p>
+
+    <OrnateCard>
+      <PeerRoster :peers="peers" :self-nick="nickname" />
+    </OrnateCard>
+  </div>
+</template>
+
+<style scoped>
+.session {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.session-error {
+  color: var(--rust);
+  font-size: 14px;
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+}
+</style>

@@ -7,6 +7,7 @@ import FlourishDivider from "~/components/FlourishDivider.vue";
 import NicknameInput from "~/components/NicknameInput.vue";
 import OrnateButton from "~/components/OrnateButton.vue";
 import OrnateCard from "~/components/OrnateCard.vue";
+import RoomSession from "~/components/RoomSession.vue";
 import { useNickname } from "~/composables/useNickname";
 import { sanitizeNick } from "~/utils/protocol";
 import { isRoomCode, normalizeRoomCode } from "~/utils/room-code";
@@ -66,9 +67,7 @@ const { copy, copied } = useClipboard({ source: shareLink });
     </div>
   </OrnateCard>
 
-  <OrnateCard v-else class="room-card">
-    <p class="lament-text">The table is being prepared.</p>
-  </OrnateCard>
+  <RoomSession v-else :code="code" :nickname="nickname" />
 </template>
 
 <style scoped>

@@ -13,8 +13,8 @@
   --ember: #8b1818;
   --blood: #6b1414;
   --rust: #cc4444;
-  --font-display: 'Cinzel', serif;
-  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-display: "Cinzel", serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
 }
 
 * {

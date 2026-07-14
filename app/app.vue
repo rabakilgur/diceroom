@@ -3,10 +3,10 @@
 const embers = Array.from({ length: 20 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
   top: `${(i * 53) % 100}%`,
-  color: i % 3 === 0 ? 'var(--gold)' : 'var(--ember)',
+  color: i % 3 === 0 ? "var(--gold)" : "var(--ember)",
   opacity: 0.3 + (i % 3) * 0.15,
   glow: `0 0 ${4 + (i % 3) * 2}px currentColor`,
-}))
+}));
 </script>
 
 <template>

@@ -53,6 +53,10 @@ describe("isRollPayload", () => {
     expect(isRollPayload({ ...valid, results: Array(MAX_DICE_PER_ROLL + 1).fill(1) })).toBe(false);
   });
 
+  it("accepts a result set at the exact roll limit", () => {
+    expect(isRollPayload({ ...valid, results: Array(MAX_DICE_PER_ROLL).fill(1) })).toBe(true);
+  });
+
   it("rejects a missing or malformed nick", () => {
     expect(isRollPayload({ die: "d6", results: [1] })).toBe(false);
     expect(isRollPayload({ ...valid, nick: 7 })).toBe(false);

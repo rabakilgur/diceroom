@@ -23,6 +23,10 @@ describe("generateRoomCode", () => {
     expect(generateRoomCode(sequence(0, 1, 2, 3, 4, 5))).toBe("ABCDEF");
   });
 
+  it("reaches the last character of the alphabet", () => {
+    expect(generateRoomCode(sequence(30, 30, 30, 30, 30, 30))).toBe("999999");
+  });
+
   it("always produces a valid code", () => {
     for (let i = 0; i < 200; i += 1) {
       expect(isRoomCode(generateRoomCode())).toBe(true);

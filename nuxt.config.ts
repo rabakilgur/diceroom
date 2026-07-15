@@ -29,6 +29,7 @@ export default defineNuxtConfig({
     },
   },
   // the app ships as a static SPA, so icons must be bundled rather than
-  // fetched from the iconify API at runtime
-  icon: { clientBundle: { scan: true } },
+  // fetched from the iconify API at runtime; the die icons live in a ts
+  // module, which the default scan does not cover
+  icon: { clientBundle: { scan: { globInclude: ["app/**/*.{vue,ts}"] } } },
 });

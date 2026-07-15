@@ -31,7 +31,8 @@ function takeSeat(): void {
 }
 
 const shareLink = computed(() => new URL(`/room/${code}`, window.location.origin).href);
-const { copy, copied } = useClipboard({ source: shareLink });
+// legacy execCommand fallback covers browsers that deny the async clipboard
+const { copy, copied } = useClipboard({ source: shareLink, legacy: true });
 </script>
 
 <template>

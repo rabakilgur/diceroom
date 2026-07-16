@@ -77,7 +77,7 @@ function joinRoom(): void {
 
 <style scoped>
 .masthead {
-  margin-bottom: 28px;
+  margin-bottom: 40px;
 }
 
 .entry-card {
@@ -87,12 +87,12 @@ function joinRoom(): void {
 .rite {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   text-align: center;
 }
 
 .rite + .rite {
-  margin-top: 22px;
+  margin-top: 28px;
 }
 
 .rite-input {
@@ -100,7 +100,7 @@ function joinRoom(): void {
 }
 
 .rite-divider {
-  margin: 24px auto;
+  margin: 32px auto;
 }
 
 .forge-button {

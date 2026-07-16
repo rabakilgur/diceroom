@@ -22,7 +22,7 @@ const { selfId, peers, feed, joinError, roll } = useDiceRoom(props.code, toRef(p
       <DiceTray @roll="roll" />
     </OrnateCard>
 
-    <OrnateCard>
+    <OrnateCard class="chronicle-card">
       <RollFeed :entries="feed" :self-id="selfId" />
     </OrnateCard>
   </div>
@@ -32,9 +32,25 @@ const { selfId, peers, feed, joinError, roll } = useDiceRoom(props.code, toRef(p
 .session {
   width: 100%;
   max-width: 480px;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 28px;
+}
+
+.chronicle-card {
+  flex: 1;
+  min-height: 25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.chronicle-card :deep(.body) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .session-error {

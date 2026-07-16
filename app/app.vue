@@ -41,7 +41,8 @@ const embers = Array.from({ length: 20 }, (_, i) => ({
 
 <style scoped>
 .page {
-  min-height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -74,6 +75,7 @@ const embers = Array.from({ length: 20 }, (_, i) => ({
   flex-direction: column;
   align-items: center;
   flex: 1;
+  min-height: 0;
 }
 
 .colophon {

@@ -61,9 +61,18 @@ function formatTime(at: number): string {
 <style scoped>
 .feed {
   text-align: center;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .feed-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 26px 0 10px;
 }
 
@@ -83,15 +92,33 @@ function formatTime(at: number): string {
 
 .feed-list {
   list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
+  margin: 4px 0 0;
+  padding: 24px 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 380px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold-shadow) transparent;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+}
+
+.feed-list::-webkit-scrollbar {
+  display: none;
 }
 
 .feed-item {

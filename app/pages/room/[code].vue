@@ -83,6 +83,9 @@ const { copy, copied } = useClipboard({ source: shareLink, legacy: true });
   color: var(--gold-dim);
   font-family: var(--font-display);
   font-size: 10px;
+  /* the stars in the copied label come from a fallback font whose metrics
+     would otherwise grow the line box and shift the page */
+  line-height: 16px;
   letter-spacing: 3px;
   text-transform: uppercase;
   cursor: pointer;
